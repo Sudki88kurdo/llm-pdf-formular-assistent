@@ -1,0 +1,123 @@
+<nav class="navbar">
+    <div class="nav-left">
+        <div class="logo-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+        </div>
+        <div class="brand-timer-trigger" [class.active-session]="phase === 'CHAT'"
+            (mouseenter)="isTimerHovered = true" (mouseleave)="isTimerHovered = false">
+            <h2>{{ t.appTitle }}</h2>
+
+            <span *ngIf="phase === 'CHAT'" class="session-timer-badge"
+                [class.warning]="remainingSeconds <= 900 && remainingSeconds > 300"
+                [class.danger]="remainingSeconds <= 300">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <polyline points="12 7 12 12 15 14"></polyline>
+                </svg>
+                {{ formattedTime }}
+            </span>
+
+            <div *ngIf="phase === 'CHAT' && isTimerHovered" class="notice-panel session-hover-tooltip"
+                [attr.dir]="sprache === 'Arabisch' ? 'rtl' : 'ltr'">
+                {{ sessionTooltipText }}
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-right">
+        <button class="icon-toggle" [class.sun]="isDarkMode" [class.moon]="!isDarkMode" type="button"
+            (click)="toggleDarkMode()" [title]="isDarkMode ? t.themeLightTitle : t.themeDarkTitle"
+            [attr.aria-label]="isDarkMode ? t.themeLightTitle : t.themeDarkTitle">
+            <svg *ngIf="isDarkMode" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg *ngIf="!isDarkMode" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </button>
+
+        <div class="nav-divider"></div>
+
+        <button class="nav-link" type="button" (click)="showModal = true" [title]="t.guideBtn">
+            <svg class="nav-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span class="nav-link-label">{{ t.guideBtn }}</span>
+        </button>
+
+        <ng-container *ngIf="phase === 'CHAT'">
+            <div class="nav-divider"></div>
+
+            <button class="nav-link danger-link" type="button" (click)="reset.emit()" [title]="t.restartBtn">
+                <svg class="nav-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="1 4 1 10 7 10"></polyline>
+                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                </svg>
+                <span class="nav-link-label">{{ t.restartBtn }}</span>
+            </button>
+
+            <div class="nav-divider"></div>
+
+            <button class="btn-primary-cta" type="button" (click)="save.emit()" [disabled]="!isFormComplete">
+                <svg class="nav-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span class="cta-label">{{ isFormComplete ? t.downloadReadyBtn : t.downloadIncompleteBtn }}</span>
+            </button>
+        </ng-container>
+    </div>
+</nav>
+<div class="navbar-spacer"></div>
+
+<div class="app-modal-overlay modal-overlay" *ngIf="showModal" (click)="closeModal()">
+    <div class="app-modal-card modal-content" [attr.dir]="sprache === 'Arabisch' ? 'rtl' : 'ltr'"
+        (click)="$event.stopPropagation()">
+
+        <div class="app-modal-header modal-header">
+            <h2 class="modal-title">{{ t.modalTitle }}</h2>
+            <button class="app-modal-close" type="button" (click)="closeModal()">✕</button>
+        </div>
+
+        <p class="modal-subtitle">{{ t.modalSubtitle }}</p>
+
+        <div class="modal-steps">
+            <div class="step-item" *ngFor="let step of guideSteps; let i = index">
+                <span class="step-number">{{ i + 1 }}</span>
+                <div>
+                    <strong>{{ step.title }}</strong>
+                    <p [innerHTML]="step.text"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="notice-panel privacy-notice-box" [innerHTML]="t.privacyNotice"></div>
+
+        <button class="btn-primary-block modal-cta-btn" type="button" (click)="closeModal()">
+            {{ t.modalCloseBtn }}
+        </button>
+    </div>
+</div>

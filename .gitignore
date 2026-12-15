@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Office / temporäre Dateien
+~*.tmp
+~$*
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+coverage/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Ausarbeitungs- und Prüfungsunterlagen lokal belassen (nur Beispiel-Anträge im Repo)
+dateien/*
+!dateien/Antraege/

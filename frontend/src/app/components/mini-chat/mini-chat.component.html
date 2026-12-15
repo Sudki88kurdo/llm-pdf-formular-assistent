@@ -1,0 +1,62 @@
+<div class="mini-chat-box" [class.local-mode]="selectedProvider === 'local'"
+    [attr.dir]="sprache === 'Arabisch' ? 'rtl' : 'ltr'">
+
+    <div class="mini-header">
+        <span class="field-tag"><strong>{{ t.miniTitle }}</strong></span>
+        <button class="close-btn" (click)="close.emit()">✕</button>
+    </div>
+
+    <div *ngIf="fieldQuestion" class="active-question-bar" [title]="fieldQuestion">
+        {{ fieldQuestion }}
+    </div>
+
+    <div class="provider-switch">
+        <button type="button" class="switch-btn" [class.active-local]="selectedProvider === 'local'"
+            (click)="selectProvider('local')">
+            {{ t.localBtn }}
+        </button>
+        <button type="button" class="switch-btn" [class.active-cloud]="selectedProvider === 'cloud'"
+            (click)="selectProvider('cloud')">
+            {{ t.cloudBtn }}
+        </button>
+    </div>
+
+    <div class="notice-panel provider-hint"
+        [innerHTML]="selectedProvider === 'local' ? t.localHint : t.cloudHint">
+    </div>
+
+    <div class="mini-messages" #miniScrollContainer>
+        <div *ngIf="activeMessages.length === 0" class="empty-hint" [innerHTML]="t.emptyHint"></div>
+
+        <ng-container *ngFor="let hMsg of activeMessages; let i = index">
+            <div *ngIf="shouldShowFieldContext(i)" class="mini-field-context">
+                {{ hMsg.fieldQuestion }}
+            </div>
+
+            <div class="mini-bubble" [ngClass]="hMsg.role">
+                <div class="bubble-content-row">
+                    <span class="bubble-text">{{ hMsg.content }}</span>
+                </div>
+
+                <button *ngIf="hMsg.role === 'assistant' && hMsg.provider === 'cloud'" type="button" class="mini-tts-btn"
+                    [class.speaking]="speechService.isSpeaking(hMsg.content)"
+                    (click)="speechService.toggleSpeak(hMsg.content, sprache)">
+                    {{ speechService.isSpeaking(hMsg.content) ? t.stopBtn : t.listenBtn }}
+                </button>
+            </div>
+        </ng-container>
+
+        <div *ngIf="isLoading" class="mini-loading">
+            {{ selectedProvider === 'local' ? t.miniLoadingLocal : t.miniLoadingCloud }}
+        </div>
+    </div>
+
+    <div class="mini-input-row">
+        <input #miniInput type="text" [(ngModel)]="questionInput" (keydown.enter)="sendQuestion()"
+            [placeholder]="t.miniInputPlaceholder" [disabled]="!!loadingProvider" />
+        <button type="button" (click)="sendQuestion()" [disabled]="!!loadingProvider || !questionInput.trim()">
+            {{ t.askBtn }}
+        </button>
+    </div>
+
+</div>

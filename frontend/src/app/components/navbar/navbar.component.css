@@ -1,0 +1,329 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: var(--navbar-bg);
+    box-shadow: var(--shadow-sm);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    z-index: 1000;
+    box-sizing: border-box;
+    transition: background-color 0.25s ease;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-soft-bg);
+    color: var(--primary-soft-text);
+    padding: 8px;
+    border-radius: 10px;
+}
+
+.navbar h2 {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+/* Sitzungszähler und Hinweis bei Mauskontakt */
+.brand-timer-trigger {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    outline: none;
+}
+
+.brand-timer-trigger.active-session {
+    cursor: help;
+}
+
+.session-timer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    background: var(--primary-soft-bg);
+    color: var(--primary-soft-text);
+    border: 1px solid var(--primary-soft-border);
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.session-timer-badge.warning {
+    background: var(--warning-soft-bg);
+    color: var(--warning-soft-text);
+    border-color: var(--warning-soft-border);
+}
+
+.session-timer-badge.danger {
+    background: var(--danger-soft-bg);
+    color: var(--danger-soft-text);
+    border-color: var(--danger-soft-border);
+}
+
+.session-hover-tooltip {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    width: 340px;
+    max-width: calc(100vw - 28px);
+    font-size: 0.82rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-md);
+    z-index: 2100;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.nav-right {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.nav-svg {
+    flex-shrink: 0;
+}
+
+.icon-toggle {
+    background: transparent;
+    color: var(--text-color);
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.icon-toggle.sun {
+    color: var(--notice-accent);
+}
+
+.icon-toggle.moon {
+    color: var(--text-muted);
+}
+
+.icon-toggle:hover {
+    background: var(--surface-subtle);
+}
+
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+    color: var(--text-color);
+    background: var(--surface-subtle);
+}
+
+.danger-link:hover {
+    color: var(--danger);
+    background: var(--danger-soft-bg);
+}
+
+.nav-divider {
+    width: 1px;
+    height: 24px;
+    background-color: var(--border-color);
+    margin: 0 4px;
+}
+
+.btn-primary-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary);
+    color: var(--primary-text);
+    border: none;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease;
+}
+
+.btn-primary-cta:hover:not(:disabled) {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary-cta:disabled {
+    background: var(--btn-disabled-bg);
+    color: var(--btn-disabled-text);
+    box-shadow: none;
+    border: 1px solid var(--border-color);
+    cursor: not-allowed;
+}
+
+/* Anleitungsfenster */
+.modal-overlay {
+    z-index: 2000;
+}
+
+.modal-content {
+    width: 680px;
+}
+
+.modal-header {
+    margin-bottom: 12px;
+}
+
+.modal-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.modal-subtitle {
+    margin: 0 0 18px 0;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+}
+
+.modal-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.step-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: var(--bg-color);
+    padding: 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+
+.step-number {
+    background: var(--primary);
+    color: var(--primary-text);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.step-item p {
+    margin: 4px 0 0 0;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.48;
+}
+
+.privacy-notice-box {
+    margin-top: 16px;
+    margin-bottom: 18px;
+}
+
+.modal-cta-btn {
+    margin-top: 4px;
+}
+
+@media (max-width: 900px) {
+    .navbar {
+        padding: 0 14px;
+        height: 60px;
+    }
+
+    .nav-right {
+        gap: 8px;
+    }
+
+    .navbar h2 {
+        font-size: 15px;
+    }
+
+    .btn-primary-cta {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 0 10px;
+        height: 54px;
+    }
+
+    .logo-icon {
+        padding: 6px;
+    }
+
+    .navbar h2 {
+        display: none;
+    }
+
+    .session-timer-badge {
+        font-size: 11.5px;
+        padding: 3px 8px;
+    }
+
+    .nav-link {
+        padding: 6px 8px;
+    }
+
+    .nav-link-label,
+    .nav-divider {
+        display: none;
+    }
+
+    .btn-primary-cta {
+        padding: 7px 10px;
+        font-size: 12px;
+        gap: 5px;
+    }
+
+    .modal-title {
+        font-size: 18px;
+    }
+
+    .step-item {
+        padding: 11px;
+        gap: 10px;
+    }
+}

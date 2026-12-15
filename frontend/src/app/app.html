@@ -1,0 +1,107 @@
+<div class="app-container">
+
+  <app-navbar [phase]="phase" [isFormComplete]="isFormComplete" [sprache]="sprache"
+    [sessionExpiresAt]="sessionExpiresAt" (reset)="zurueck()" (save)="speichern()">
+  </app-navbar>
+
+  <div *ngIf="phase === 'SETUP'" class="setup-grid">
+    <div class="config-card" [attr.dir]="sprache === 'Arabisch' ? 'rtl' : 'ltr'">
+      <div class="config-header">
+        <h3 class="config-title">{{ t.configTitle }}</h3>
+        <p class="config-subtitle">{{ t.configSubtitle }}</p>
+      </div>
+      <hr class="config-divider">
+
+      <div class="form-sections">
+        <div class="input-group">
+          <label class="group-label"><span class="step-badge">1</span> {{ t.selectFileLabel }}</label>
+
+          <input type="file" #fileInput (change)="onFileSelected($event)" accept=".pdf" style="display: none;">
+
+          <div class="file-upload-box" (click)="fileInput.click()" (dragover)="onDragOver($event)"
+            (drop)="onFileDrop($event)">
+
+            <div class="upload-text-info">
+              <span class="file-name-highlight">
+                {{ selectedFile ? selectedFile.name : t.selectPdfPrompt }}
+              </span>
+              <span class="file-hint">
+                {{ selectedFile ? (t.fileSizeLabel + ': ' + (selectedFile.size / 1024 / 1024).toFixed(2) + ' MB') :
+                t.dragDropHint }}
+              </span>
+            </div>
+            <button type="button" class="btn-browse">
+              {{ t.chooseFileBtn }}
+            </button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="group-label"><span class="step-badge">2</span> {{ t.selectLangLabel }}</label>
+          <div class="select-wrapper">
+            <select [(ngModel)]="sprache" class="select-field">
+              <option *ngFor="let s of sprachen" [value]="s">
+                {{ s === 'Deutsch' ? 'Deutsch' : s === 'Arabisch' ? 'العربية (Arabisch)' : s === 'Türkisch' ?
+                'Türkçe (Türkisch)' : 'English' }}
+              </option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <button (click)="starten()" [disabled]="!selectedFile" class="btn-start">
+        {{ t.startBtn }}
+      </button>
+    </div>
+
+    <div class="preview-box" [class.empty-mobile]="!pdfUrl">
+      <ng-container *ngIf="pdfUrl">
+        <object [data]="pdfUrl" type="application/pdf" class="pdf-preview-object"></object>
+      </ng-container>
+      <div *ngIf="!pdfUrl" class="no-file-placeholder" [attr.dir]="sprache === 'Arabisch' ? 'rtl' : 'ltr'"
+        (dragover)="onDragOver($event)" (drop)="onFileDrop($event)">
+        <button type="button" class="preview-logo-btn" (click)="fileInput.click()" [title]="t.chooseFileBtn"
+          [attr.aria-label]="t.chooseFileBtn">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+        </button>
+        <div>{{ t.noFilePlaceholder }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="phase === 'CHAT'" class="chat-phase-wrapper">
+    <div class="mobile-tab-bar" [attr.dir]="sprache === 'Arabisch' ? 'rtl' : 'ltr'">
+      <button type="button" class="mobile-tab-btn" [class.active]="mobileTab === 'chat'" (click)="setMobileTab('chat')">
+        {{ t.mobileTabChat }}
+      </button>
+      <button type="button" class="mobile-tab-btn" [class.active]="mobileTab === 'pdf'" (click)="setMobileTab('pdf')">
+        {{ t.mobileTabPdf }}
+      </button>
+    </div>
+
+    <div class="chat-grid">
+      <app-chat [class.mobile-hidden]="mobileTab !== 'chat'" [messages]="messages" [fields]="formFields"
+        [(isLoading)]="isLoading" [isFormComplete]="isFormComplete" [sessionId]="sessionId || ''" [sprache]="sprache"
+        (sessionUpdate)="onSessionUpdate($event)">
+      </app-chat>
+
+      <div class="editor-column" [class.mobile-hidden]="mobileTab !== 'pdf'">
+        <app-pdf-editor [pdfUrl]="pdfUrl" [rawPdfUrl]="rawPdfUrl" [sprache]="sprache"></app-pdf-editor>
+      </div>
+    </div>
+  </div>
+
+  <app-welcome-dialog [visible]="showWelcomeDialog" [(sprache)]="sprache" (close)="closeWelcomeDialog()">
+  </app-welcome-dialog>
+
+  <app-start-dialog [visible]="showStartDialog" [isLoading]="isLoading" [sprache]="sprache" (close)="closeStartDialog()"
+    (openGuide)="openDetailedGuide()">
+  </app-start-dialog>
+
+</div>

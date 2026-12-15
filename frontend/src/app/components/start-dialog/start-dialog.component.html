@@ -1,0 +1,33 @@
+<div class="app-modal-overlay start-modal-overlay" *ngIf="visible">
+  <div class="app-modal-card start-modal-card" [attr.dir]="sprache === 'Arabisch' ? 'rtl' : 'ltr'">
+    <div class="app-modal-header start-modal-header">
+      <h3>{{ t.startDialogTitle }}</h3>
+      <button type="button" class="app-modal-close" (click)="close.emit()">✕</button>
+    </div>
+    <p class="start-modal-subtitle">{{ t.startDialogSubtitle }}</p>
+
+    <ul class="start-tips-list">
+      <li [innerHTML]="t.startTipRequired"></li>
+      <li [innerHTML]="t.startTipSkip"></li>
+      <li [innerHTML]="t.startTipPdfEdit"></li>
+      <li [innerHTML]="t.startTipHelpTts"></li>
+    </ul>
+
+    <div class="notice-panel start-guide-hint">
+      <div class="start-status-badge" [class.ready]="!isLoading">
+        {{ isLoading ? t.startDialogAnalyzing : t.startDialogReady }}
+      </div>
+
+      <span [innerHTML]="t.startDialogGuideHint"></span>
+      <button type="button" class="start-guide-link" (click)="openGuide.emit()">
+        {{ t.startDialogOpenGuideBtn }}
+      </button>
+    </div>
+
+
+
+    <button type="button" class="btn-primary-block" (click)="close.emit()">
+      {{ t.startDialogContinueBtn }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+<div class="app-modal-overlay welcome-modal-overlay" *ngIf="visible" (click)="close.emit()">
+  <div class="app-modal-card welcome-modal-card" [attr.dir]="sprache === 'Arabisch' ? 'rtl' : 'ltr'"
+    (click)="$event.stopPropagation()">
+
+    <div class="app-modal-header welcome-modal-header">
+      <h3>{{ t.welcomeTitle }}</h3>
+      <button type="button" class="app-modal-close" (click)="close.emit()">✕</button>
+    </div>
+
+    <div class="welcome-lang-bar" dir="ltr">
+      <button type="button" *ngFor="let s of sprachen" class="welcome-lang-btn"
+        [class.active]="sprache === s" (click)="selectLanguage(s)">
+        {{ s === 'Deutsch' ? 'Deutsch' : s === 'Arabisch' ? 'العربية' : s === 'Türkisch' ? 'Türkçe' : 'English' }}
+      </button>
+    </div>
+
+    <p class="welcome-intro">{{ t.welcomeIntro }}</p>
+
+    <ul class="welcome-goals-list">
+      <li [innerHTML]="t.welcomeGoal1"></li>
+      <li [innerHTML]="t.welcomeGoal2"></li>
+      <li [innerHTML]="t.welcomeGoal3"></li>
+    </ul>
+
+    <div class="notice-panel welcome-ai-box" [innerHTML]="t.welcomeAiNotice"></div>
+
+    <button type="button" class="btn-primary-block" (click)="close.emit()">
+      {{ t.welcomeContinueBtn }}
+    </button>
+  </div>
+</div>

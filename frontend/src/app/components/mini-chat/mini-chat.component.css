@@ -1,0 +1,311 @@
+:host {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.mini-chat-box {
+    margin-top: 8px;
+    margin-left: 10px;
+    width: calc(100% - 10px);
+    max-width: calc(100% - 10px);
+    min-width: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: var(--panel-bg);
+    color: var(--text-color);
+    border: 1px solid var(--primary-soft-border);
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    box-shadow: var(--shadow-md);
+    transition: border-color 0.2s ease;
+}
+
+.mini-chat-box[dir="rtl"] {
+    margin-left: 0;
+    margin-right: 10px;
+    border-left: 1px solid var(--primary-soft-border);
+    border-right: 4px solid var(--primary);
+}
+
+/* Lokaler Ollama-Modus in Grün */
+.mini-chat-box.local-mode {
+    border-color: var(--success-soft-border);
+    border-left-color: var(--success-soft-bg);
+}
+
+.mini-chat-box.local-mode[dir="rtl"] {
+    border-left-color: var(--success-soft-border);
+    border-right-color: var(--success-soft-bg);
+}
+
+.mini-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.field-tag {
+    font-size: 0.82rem;
+    color: var(--text-color);
+}
+
+.close-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: color 0.15s ease;
+}
+
+.close-btn:hover {
+    color: var(--danger);
+}
+
+.active-question-bar {
+    font-size: 0.76rem;
+    color: var(--text-color);
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 5px 8px;
+    margin-bottom: 8px;
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mini-field-context {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-color);
+    padding-top: 6px;
+    margin-top: 2px;
+}
+
+.provider-switch {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.switch-btn {
+    flex: 1;
+    background: var(--bg-color);
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.switch-btn:hover {
+    color: var(--text-color);
+    border-color: var(--primary);
+}
+
+.switch-btn.active-local {
+    background: var(--success-soft-bg);
+    color: var(--success-soft-text);
+    border-color: var(--success-soft-bg);
+}
+
+.switch-btn.active-cloud {
+    background: var(--primary);
+    color: var(--primary-text);
+    border-color: var(--primary);
+}
+
+.provider-hint {
+    font-size: 0.76rem;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+    line-height: 1.42;
+}
+
+.mini-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 180px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+    font-size: 0.84rem;
+}
+
+.empty-hint {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+}
+
+.mini-bubble {
+    padding: 8px 12px;
+    border-radius: 10px;
+    line-height: 1.45;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+
+.bubble-content-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.mini-bubble.user {
+    align-self: flex-end;
+    background: var(--primary);
+    color: var(--primary-text);
+}
+
+.mini-chat-box.local-mode .mini-bubble.user {
+    background: var(--success-soft-bg);
+    color: var(--success-soft-text);
+}
+
+.mini-bubble.assistant {
+    align-self: flex-start;
+    background: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+.mini-loading {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.mini-input-row {
+    display: flex;
+    gap: 6px;
+}
+
+.mini-input-row input {
+    flex: 1;
+    min-width: 0;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    border-radius: var(--radius-sm);
+    padding: 7px 10px;
+    font-size: 0.82rem;
+    outline: none;
+}
+
+.mini-input-row input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-ring);
+}
+
+.mini-chat-box.local-mode .mini-input-row input:focus {
+    border-color: var(--success-soft-bg);
+}
+
+.mini-input-row button {
+    background: var(--primary);
+    color: var(--primary-text);
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 0 14px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.mini-input-row button:hover:not(:disabled) {
+    background: var(--primary-hover);
+}
+
+.mini-chat-box.local-mode .mini-input-row button:not(:disabled) {
+    background: var(--success-soft-bg);
+    color: var(--success-soft-text);
+}
+
+.mini-chat-box.local-mode .mini-input-row button:hover:not(:disabled) {
+    background: var(--success-hover);
+}
+
+.mini-input-row button:disabled {
+    background: var(--btn-disabled-bg);
+    color: var(--btn-disabled-text);
+    cursor: not-allowed;
+}
+
+.mini-tts-btn {
+    align-self: flex-end;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--primary-soft-bg);
+    color: var(--primary-soft-text);
+    border: 1px solid var(--primary-soft-border);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mini-tts-btn:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-text);
+}
+
+.mini-tts-btn.speaking {
+    background: var(--warning-soft-bg);
+    color: var(--warning);
+    border-color: var(--warning);
+    animation: miniPulseAudio 1.5s infinite;
+}
+
+@keyframes miniPulseAudio {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 var(--warning-ring);
+    }
+
+    50% {
+        box-shadow: 0 0 0 5px transparent;
+    }
+}
+
+@media (max-width: 600px) {
+    .mini-chat-box,
+    .mini-chat-box[dir="rtl"] {
+        margin-left: 0;
+        margin-right: 0;
+        max-width: 100%;
+        padding: 10px;
+    }
+
+    .provider-switch {
+        flex-wrap: wrap;
+    }
+
+    .mini-input-row input {
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    .mini-input-row button {
+        padding: 0 12px;
+        white-space: nowrap;
+    }
+}
